@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice2Text - AI语音转文字分析系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎙️ Voice2Text</h1>
+            <p class="subtitle">AI驱动的语音转文字与智能分析系统</p>
+            <div id="systemInfo" class="system-info"></div>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div id="dropZone" class="drop-zone">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p class="drop-text">拖拽音频文件到这里</p>
+                <p class="drop-hint">或点击选择文件</p>
+                <p class="drop-formats">支持: MP3, WAV, M4A, OGG, FLAC, AAC, WMA</p>
+                <input type="file" id="fileInput" accept="audio/*" hidden>
+                <button id="selectFileBtn" class="btn btn-primary">选择文件</button>
+            </div>
+
+            <!-- Settings -->
+            <div class="settings">
+                <div class="setting-group">
+                    <label for="engine">识别引擎:</label>
+                    <select id="engine" class="select">
+                        <option value="faster" selected>faster-whisper（本地高性能）</option>
+                        <option value="openai">openai-whisper（本地 PyTorch）</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label for="whisperModel">Whisper模型:</label>
+                    <select id="whisperModel" class="select">
+                        <option value="tiny">Tiny (快速)</option>
+                        <option value="base">Base (均衡)</option>
+                        <option value="small">Small (推荐)</option>
+                        <option value="medium" selected>Medium (高质量)</option>
+                        <option value="large-v3">Large-v3 (最佳)</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label for="language">语言:</label>
+                    <select id="language" class="select">
+                        <option value="auto">自动检测</option>
+                        <option value="zh" selected>中文</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label for="aiModel">AI模型:</label>
+                    <select id="aiModel" class="select">
+                        <option value="deepseek">DeepSeek</option>
+                        <option value="qwen">通义千问</option>
+                        <option value="kimi">Kimi</option>
+                        <option value="glm">智谱GLM</option>
+                    </select>
+                </div>
+
+                <div class="setting-group features">
+                    <label>分析功能:</label>
+                    <div class="checkboxes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="featureSummary" checked>
+                            <span>摘要总结</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="featureKeyPoints" checked>
+                            <span>关键要点</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="featureActionItems" checked>
+                            <span>待办事项</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="featureMeetingMinutes" checked>
+                            <span>会议纪要</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processing Status -->
+            <div id="processingStatus" class="processing-status" style="display: none;">
+                <div class="spinner"></div>
+                <div class="status-info">
+                    <p id="statusText">处理中...</p>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section" style="display: none;">
+            <h2>处理结果</h2>
+            <div id="resultsContent" class="results-content"></div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section">
+            <div class="section-header">
+                <h2>历史记录</h2>
+                <button id="refreshBtn" class="btn btn-secondary">🔄 刷新</button>
+            </div>
+            <div id="historyList" class="history-list">
+                <p class="loading">加载中...</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

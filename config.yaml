@@ -1,0 +1,100 @@
+# Voice2Text Configuration
+
+# Whisper Model Settings
+whisper:
+  # Model size: tiny, base, small, medium, large-v3
+  # Recommendation:
+  #   - 5090 GPU: large-v3 (highest accuracy, still fast)
+  #   - Mac M4: medium or large-v3 (good balance)
+  model_size: "medium"
+
+  # Device: auto, cuda, cpu, mps (for Mac)
+  # 'auto' will automatically detect best device
+  device: "auto"
+
+  # Compute type: float16, int8, float32
+  # float16 recommended for GPU, int8 for lower memory usage
+  compute_type: "float16"
+
+  # Language: auto-detect or specify (zh, en, etc.)
+  language: "zh"
+
+  # Other options
+  beam_size: 5
+  vad_filter: true  # Voice Activity Detection, removes silence
+
+# AI Model Settings
+ai_models:
+  # Default AI provider to use
+  default: "deepseek"
+
+  # DeepSeek (极致性价比: 0.1元/百万tokens)
+  deepseek:
+    enabled: true
+    api_key: "YOUR_DEEPSEEK_API_KEY"
+    base_url: "https://api.deepseek.com/v1"
+    model: "deepseek-chat"
+    temperature: 0.7
+    max_tokens: 4000
+
+  # 通义千问 Qwen (阿里云)
+  qwen:
+    enabled: true
+    api_key: "YOUR_QWEN_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model: "qwen-plus"
+    temperature: 0.7
+    max_tokens: 4000
+
+  # Kimi (月之暗面 - 长文本处理强)
+  kimi:
+    enabled: false
+    api_key: "YOUR_KIMI_API_KEY"
+    base_url: "https://api.moonshot.cn/v1"
+    model: "moonshot-v1-8k"
+    temperature: 0.7
+    max_tokens: 4000
+
+  # GLM (智谱AI)
+  glm:
+    enabled: false
+    api_key: "YOUR_GLM_API_KEY"
+    base_url: "https://open.bigmodel.cn/api/paas/v4"
+    model: "glm-4"
+    temperature: 0.7
+    max_tokens: 4000
+
+  # Ollama (本地模型 - 待实现)
+  ollama:
+    enabled: false
+    base_url: "http://localhost:11434"
+    model: "qwen2.5"
+    temperature: 0.7
+
+# Processing Options
+processing:
+  # Enable features
+  features:
+    summary: true           # 摘要总结
+    key_points: true        # 关键点提取
+    action_items: true      # 待办事项
+    meeting_minutes: true   # 会议纪要
+
+  # Output format
+  output_format: "markdown"  # markdown, json, txt
+
+  # Auto-save results
+  auto_save: true
+
+# Server Settings
+server:
+  host: "0.0.0.0"
+  port: 8000
+  debug: true
+
+# Storage Settings
+storage:
+  upload_dir: "uploads"
+  output_dir: "outputs"
+  model_cache_dir: "models"
+  max_file_size: 500  # MB

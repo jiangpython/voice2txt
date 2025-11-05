@@ -1,0 +1,2 @@
+Requirement already satisfied: tqdm in d:\项目\voice2txt\venv\lib\site-packages (4.67.1)
+Requirement already satisfied: colorama in d:\项目\voice2txt\venv\lib\site-packages (from tqdm) (0.4.6)
